@@ -1,0 +1,224 @@
+<UserControl x:Class="CoursesApp.Views.TeacherView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{StaticResource PaperBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Grid Grid.Row="0" Margin="32,22,32,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="TILIK"
+                           FontFamily="{StaticResource DisplayFont}"
+                           FontSize="26"
+                           FontWeight="Bold" />
+                <TextBlock Text="/ TEACHER"
+                           Style="{StaticResource KickerText}"
+                           VerticalAlignment="Bottom"
+                           Margin="10,0,0,4" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Border Background="{StaticResource SoftLimeBrush}" CornerRadius="12" Padding="12,6" Margin="0,0,10,0">
+                    <TextBlock Text="ПРЕПОДАВАТЕЛЬ" Style="{StaticResource KickerText}" Foreground="{StaticResource InkBrush}" />
+                </Border>
+                <TextBlock Text="{Binding FullName}"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Margin="0,0,14,0" />
+                <Button Content="Выйти"
+                        Command="{Binding LogoutCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Padding="14,8" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="32,20,32,28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Профиль, курсы и группы -->
+            <ScrollViewer Grid.Column="0"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Margin="0,0,24,0">
+                <StackPanel>
+                    <Border Background="{StaticResource InkBrush}"
+                            CornerRadius="20"
+                            Padding="22">
+                        <StackPanel>
+                            <TextBlock Text="ПРОФИЛЬ ПРЕПОДАВАТЕЛЯ" Style="{StaticResource OnDarkKicker}" />
+                            <TextBlock Text="{Binding FullName}"
+                                       Style="{StaticResource OnDarkTitle}"
+                                       FontSize="22"
+                                       Margin="0,10,0,0" />
+                            <TextBlock Text="{Binding Login, StringFormat=логин: {0}}"
+                                       Style="{StaticResource OnDarkMuted}"
+                                       Margin="0,4,0,0" />
+
+                            <Rectangle Height="1" Fill="#2E3742" Margin="0,16,0,14" />
+
+                            <TextBlock Text="МОИ КУРСЫ" Style="{StaticResource OnDarkKicker}" />
+                            <TextBlock Text="Курсы пока не назначены."
+                                       Style="{StaticResource OnDarkMuted}"
+                                       Margin="0,8,0,0"
+                                       Visibility="{Binding HasCourses, Converter={StaticResource InverseBoolToVisibility}}" />
+                            <ItemsControl ItemsSource="{Binding Courses}" Margin="0,6,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#2E3742" BorderThickness="0,0,0,1" Padding="0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding CourseName}"
+                                                           Style="{StaticResource OnDarkText}"
+                                                           FontWeight="SemiBold" />
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding DurationHours, StringFormat={}{0} ч}"
+                                                           Style="{StaticResource OnDarkMuted}"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCard}" Padding="18" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="МОИ ГРУППЫ" Style="{StaticResource KickerText}" />
+                            <TextBlock Text="Вы пока не назначены куратором ни одной группы."
+                                       Style="{StaticResource MutedText}"
+                                       FontSize="12"
+                                       Margin="0,8,0,0"
+                                       Visibility="{Binding HasCuratedGroups, Converter={StaticResource InverseBoolToVisibility}}" />
+                            <ItemsControl ItemsSource="{Binding CuratedGroups}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#F6F9EC" CornerRadius="10" Padding="10" Margin="0,0,0,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding GroupName}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding CourseName}"
+                                                           Style="{StaticResource MutedText}"
+                                                           FontSize="12"
+                                                           Margin="0,3,0,0" />
+                                                <TextBlock Text="{Binding StudentsCount, StringFormat=Студентов: {0}}"
+                                                           Style="{StaticResource MutedText}"
+                                                           FontSize="11"
+                                                           Margin="0,3,0,0" />
+                                                <TextBlock Text="{Binding DatesDisplay}"
+                                                           Style="{StaticResource MutedText}"
+                                                           FontSize="11"
+                                                           Margin="0,3,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Расписание -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="{Binding StatusMessage}"
+                           Style="{StaticResource StatusTextStyle}"
+                           Margin="0,0,0,12"
+                           Visibility="{Binding StatusMessage, Converter={StaticResource NotEmptyToVisibility}}" />
+
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="РАСПИСАНИЕ ЗАНЯТИЙ" Style="{StaticResource KickerText}" />
+                        <TextBlock Text="Мои занятия."
+                                   Style="{StaticResource DisplayText}"
+                                   FontSize="32"
+                                   Margin="0,6,0,8" />
+                        <TextBlock Text="Здесь собраны все занятия, которые вы ведёте: группы, курсы и аудитории."
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,0,0,18" />
+
+                        <TextBlock Text="Занятия ещё не назначены."
+                                   Style="{StaticResource MutedText}"
+                                   Visibility="{Binding HasSchedule, Converter={StaticResource InverseBoolToVisibility}}" />
+
+                        <ItemsControl ItemsSource="{Binding Schedule}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource ListCard}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="58" />
+                                                <ColumnDefinition Width="110" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0"
+                                                    Width="48"
+                                                    Height="44"
+                                                    CornerRadius="12"
+                                                    Background="{StaticResource SoftLimeBrush}"
+                                                    VerticalAlignment="Top">
+                                                <TextBlock Text="{Binding DayOfWeek}"
+                                                           FontFamily="{StaticResource DisplayFont}"
+                                                           FontSize="18"
+                                                           FontWeight="Bold"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TimeDisplay}"
+                                                           FontFamily="{StaticResource DisplayFont}"
+                                                           FontSize="16"
+                                                           FontWeight="Bold" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding CourseName}"
+                                                           FontSize="14"
+                                                           FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding GroupName, StringFormat=Группа: {0}}"
+                                                           Style="{StaticResource MutedText}"
+                                                           FontSize="12"
+                                                           Margin="0,3,0,0" />
+                                            </StackPanel>
+
+                                            <Border Grid.Column="3"
+                                                    Background="{StaticResource SoftLimeBrush}"
+                                                    CornerRadius="10"
+                                                    Padding="10,6"
+                                                    VerticalAlignment="Center"
+                                                    Margin="12,0,0,0">
+                                                <TextBlock Text="{Binding RoomDisplay}"
+                                                           FontSize="12"
+                                                           FontWeight="SemiBold" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

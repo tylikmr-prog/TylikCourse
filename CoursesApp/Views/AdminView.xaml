@@ -1,0 +1,773 @@
+<UserControl x:Class="CoursesApp.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:behaviors="clr-namespace:CoursesApp.Behaviors">
+    <Grid Background="{StaticResource PaperBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая графитовая колонка -->
+        <Border Grid.Column="0" Background="{StaticResource InkBrush}">
+            <Grid Margin="18,26,18,22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="6,0,0,0">
+                    <TextBlock Text="TILIK"
+                               FontFamily="{StaticResource DisplayFont}"
+                               FontSize="34"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PaperBrush}" />
+                    <TextBlock Text="ADMIN CONSOLE" Style="{StaticResource OnDarkKicker}" Margin="2,0,0,0" />
+                </StackPanel>
+
+                <ListBox Grid.Row="1"
+                         Margin="0,28,0,0"
+                         ItemsSource="{Binding Sections}"
+                         SelectedIndex="{Binding SelectedSectionIndex, Mode=TwoWay}"
+                         Style="{StaticResource RailListBox}"
+                         ItemContainerStyle="{StaticResource RailItemStyle}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding Number}"
+                                           FontFamily="{StaticResource DisplayFont}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Title}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Row="2" Margin="2,0,2,0">
+                    <Border BorderBrush="#2B323C" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="АДМИНИСТРАТОР" Style="{StaticResource OnDarkKicker}" />
+                            <TextBlock Text="{Binding AdminName}"
+                                       Style="{StaticResource OnDarkText}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,5,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Button Content="Выйти из аккаунта"
+                            Command="{Binding LogoutCommand}"
+                            Style="{StaticResource RailButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Правая рабочая область -->
+        <Grid Grid.Column="1" Margin="30,26,30,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="ПАНЕЛЬ УПРАВЛЕНИЯ" Style="{StaticResource KickerText}" />
+                    <TextBlock Text="{Binding CurrentSectionTitle}"
+                               Style="{StaticResource DisplayText}"
+                               FontSize="32"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+                <TextBlock Text="TILIK / ADMIN"
+                           Style="{StaticResource KickerText}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom" />
+            </Grid>
+
+            <Border Grid.Row="1" Style="{StaticResource SectionCard}" Padding="0">
+                <TabControl SelectedIndex="{Binding SelectedSectionIndex, Mode=TwoWay}"
+                            Style="{StaticResource HeadlessTabControl}">
+
+                    <!-- 01. Обзор -->
+                    <TabItem>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="24,22,24,24">
+                                <TextBlock Text="КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ" Style="{StaticResource KickerText}" />
+                                <TextBlock Text="Всё, что происходит в электронной системе курсов, в одном взгляде."
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0,6,0,16" />
+
+                                <WrapPanel>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding StudentsCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="СТУДЕНТОВ" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding TeachersCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="ПРЕПОДАВАТЕЛЕЙ" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding GroupsCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="ГРУПП" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding CoursesCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="КУРСОВ" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ClassroomsCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="АУДИТОРИЙ" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ScheduleCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="ЗАНЯТИЙ В НЕДЕЛЮ" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource StatCard}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding CertificatesCount}" Style="{StaticResource DisplayText}" FontSize="34" />
+                                            <TextBlock Text="СЕРТИФИКАТОВ" Style="{StaticResource KickerText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </WrapPanel>
+
+                                <Border Style="{StaticResource ListCard}" Margin="0,10,0,0" Padding="22">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,22,0">
+                                            <TextBlock Text="КАК УСТРОЕНО" Style="{StaticResource KickerText}" />
+                                            <TextBlock Text="Администратор создаёт курсы, аудитории и группы, распределяет студентов, назначает преподавателей и составляет расписание."
+                                                       Style="{StaticResource MutedText}"
+                                                       Margin="0,10,0,0" />
+                                            <TextBlock Text="Студент видит доступные группы и записывается в подходящую, а после зачисления — своё расписание."
+                                                       Style="{StaticResource MutedText}"
+                                                       Margin="0,10,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="ЦЕЛОСТНОСТЬ ДАННЫХ" Style="{StaticResource KickerText}" />
+                                            <TextBlock Text="Курс группы хранится один раз — в таблице groups, а преподаватель и аудитория занятия не дублируют данные группы. Связь «преподаватель — курс» вынесена в отдельную таблицу teacher_courses."
+                                                       Style="{StaticResource MutedText}"
+                                                       Margin="0,10,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                    <!-- 02. Группы -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="НОВАЯ ГРУППА" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="Название" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <TextBox Text="{Binding NewGroupName, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Курс" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox ItemsSource="{Binding Courses}"
+                                              SelectedItem="{Binding SelectedCourseForNewGroup, Mode=TwoWay}"
+                                              DisplayMemberPath="CourseName"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Куратор" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox ItemsSource="{Binding Teachers}"
+                                              SelectedItem="{Binding SelectedTeacherForNewGroup, Mode=TwoWay}"
+                                              DisplayMemberPath="FullName"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Дата начала" Style="{StaticResource FieldLabel}" />
+                                    <DatePicker SelectedDate="{Binding NewGroupStartDate, Mode=TwoWay}"
+                                                Style="{StaticResource InputDatePicker}"
+                                                Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Дата окончания" Style="{StaticResource FieldLabel}" />
+                                    <DatePicker SelectedDate="{Binding NewGroupEndDate, Mode=TwoWay}"
+                                                Style="{StaticResource InputDatePicker}"
+                                                Margin="0,6,0,14" />
+
+                                    <Button Content="+ Создать группу"
+                                            Command="{Binding CreateGroupCommand}"
+                                            Style="{StaticResource PrimaryButton}" />
+
+                                    <TextBlock Text="Студенты распределяются во вкладке «Студенты». Преподаватель должен быть назначен на курс."
+                                               Style="{StaticResource MutedText}"
+                                               FontSize="11"
+                                               Margin="0,14,0,0" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Groups}"
+                                          SelectedItem="{Binding SelectedGroup, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Группа" Binding="{Binding GroupName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Курс" Binding="{Binding CourseName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Куратор" Binding="{Binding CuratorName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Студ." Binding="{Binding StudentsCount}" Width="60" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Период" Binding="{Binding DatesDisplay}" Width="2*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Grid.Row="1"
+                                        Content="Удалить выбранную группу"
+                                        Command="{Binding DeleteGroupCommand}"
+                                        Style="{StaticResource DangerButton}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,14,0,0" />
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 03. Студенты -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="НОВЫЙ СТУДЕНТ" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="ФИО" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <TextBox Text="{Binding NewStudentFullName, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewStudentLogin, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" />
+                                    <PasswordBox behaviors:PasswordBoxBehavior.BoundPassword="{Binding NewStudentPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 Style="{StaticResource PasswordInput}"
+                                                 Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Год рождения" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewStudentBirthYear, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Дата поступления" Style="{StaticResource FieldLabel}" />
+                                    <DatePicker SelectedDate="{Binding NewStudentEnrollmentDate, Mode=TwoWay}"
+                                                Style="{StaticResource InputDatePicker}"
+                                                Margin="0,6,0,14" />
+
+                                    <Button Content="+ Добавить студента"
+                                            Command="{Binding CreateStudentCommand}"
+                                            Style="{StaticResource PrimaryButton}" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Students}"
+                                          SelectedItem="{Binding SelectedStudent, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Логин" Binding="{Binding Login}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Группа" Binding="{Binding GroupName}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Курс" Binding="{Binding CourseName}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Год" Binding="{Binding BirthYear}" Width="55" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Поступление" Binding="{Binding EnrollmentDisplay}" Width="90" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Завершение" Binding="{Binding CompletionDisplay}" Width="90" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <Border Grid.Row="1"
+                                        Background="{StaticResource SoftLimeBrush}"
+                                        CornerRadius="12"
+                                        Padding="14,12"
+                                        Margin="0,14,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="РАСПРЕДЕЛЕНИЕ В ГРУППУ" Style="{StaticResource KickerText}" />
+                                        <WrapPanel Margin="0,8,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="Выбранный студент:"
+                                                       Style="{StaticResource FieldLabel}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,8,8" />
+                                            <TextBlock Text="{Binding SelectedStudent.FullName}"
+                                                       Style="{StaticResource MutedText}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,14,8" />
+                                            <ComboBox Width="190"
+                                                      ItemsSource="{Binding Groups}"
+                                                      SelectedItem="{Binding SelectedGroupForStudent, Mode=TwoWay}"
+                                                      DisplayMemberPath="GroupName"
+                                                      Style="{StaticResource InputCombo}"
+                                                      Margin="0,0,8,8" />
+                                            <Button Content="В группу"
+                                                    Command="{Binding AssignStudentToGroupCommand}"
+                                                    Style="{StaticResource PrimaryButton}"
+                                                    Padding="14,8"
+                                                    Margin="0,0,8,8" />
+                                            <Button Content="Из группы"
+                                                    Command="{Binding RemoveStudentFromGroupCommand}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Padding="14,8"
+                                                    Margin="0,0,8,8" />
+                                            <Button Content="Завершить"
+                                                    Command="{Binding CompleteStudentCommand}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Padding="14,8"
+                                                    Margin="0,0,8,8" />
+                                            <Button Content="Возобновить"
+                                                    Command="{Binding ReopenStudentCommand}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Padding="14,8"
+                                                    Margin="0,0,8,8" />
+                                            <Button Content="Удалить"
+                                                    Command="{Binding DeleteStudentCommand}"
+                                                    Style="{StaticResource DangerButton}"
+                                                    Margin="0,0,8,8" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 04. Преподаватели -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="НОВЫЙ ПРЕПОДАВАТЕЛЬ" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="ФИО" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <TextBox Text="{Binding NewTeacherFullName, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewTeacherLogin, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" />
+                                    <PasswordBox behaviors:PasswordBoxBehavior.BoundPassword="{Binding NewTeacherPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 Style="{StaticResource PasswordInput}"
+                                                 Margin="0,6,0,14" />
+
+                                    <Button Content="+ Добавить преподавателя"
+                                            Command="{Binding CreateTeacherCommand}"
+                                            Style="{StaticResource PrimaryButton}" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Teachers}"
+                                          SelectedItem="{Binding SelectedTeacher, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Логин" Binding="{Binding Login}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Курсы" Binding="{Binding CoursesDisplay}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Групп" Binding="{Binding GroupsCount}" Width="60" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <Border Grid.Row="1"
+                                        Background="{StaticResource SoftLimeBrush}"
+                                        CornerRadius="12"
+                                        Padding="14,12"
+                                        Margin="0,14,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="КУРСЫ ВЫБРАННОГО ПРЕПОДАВАТЕЛЯ" Style="{StaticResource KickerText}" />
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <ComboBox Width="210"
+                                                      ItemsSource="{Binding Courses}"
+                                                      SelectedItem="{Binding SelectedCourseForTeacher, Mode=TwoWay}"
+                                                      DisplayMemberPath="CourseName"
+                                                      Style="{StaticResource InputCombo}"
+                                                      Margin="0,0,8,8" />
+                                            <Button Content="Добавить курс"
+                                                    Command="{Binding AddTeacherCourseCommand}"
+                                                    Style="{StaticResource PrimaryButton}"
+                                                    Padding="14,8"
+                                                    Margin="0,0,8,8" />
+                                            <ComboBox Width="210"
+                                                      ItemsSource="{Binding TeacherCourses}"
+                                                      SelectedItem="{Binding SelectedTeacherCourse, Mode=TwoWay}"
+                                                      DisplayMemberPath="CourseName"
+                                                      Style="{StaticResource InputCombo}"
+                                                      Margin="0,0,8,8" />
+                                            <Button Content="Убрать курс"
+                                                    Command="{Binding RemoveTeacherCourseCommand}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Padding="14,8"
+                                                    Margin="0,0,8,8" />
+                                            <Button Content="Удалить преподавателя"
+                                                    Command="{Binding DeleteTeacherCommand}"
+                                                    Style="{StaticResource DangerButton}"
+                                                    Margin="0,0,8,8" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 05. Курсы -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="НОВЫЙ КУРС" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="Название" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <TextBox Text="{Binding NewCourseName, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Описание" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewCourseDescription, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             Height="76"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Длительность, часов" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewCourseDurationHours, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,14" />
+
+                                    <Button Content="+ Создать курс"
+                                            Command="{Binding CreateCourseCommand}"
+                                            Style="{StaticResource PrimaryButton}" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Courses}"
+                                          SelectedItem="{Binding SelectedCourse, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Курс" Binding="{Binding CourseName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Описание" Binding="{Binding Description}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Часов" Binding="{Binding DurationHours}" Width="60" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Преподаватели" Binding="{Binding TeachersDisplay}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Групп" Binding="{Binding GroupsCount}" Width="60" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Grid.Row="1"
+                                        Content="Удалить выбранный курс"
+                                        Command="{Binding DeleteCourseCommand}"
+                                        Style="{StaticResource DangerButton}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,14,0,0" />
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 06. Аудитории -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="НОВАЯ АУДИТОРИЯ" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="Номер" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <TextBox Text="{Binding NewClassroomNumber, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Вместимость" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewClassroomCapacity, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Этаж" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding NewClassroomFloor, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputBox}"
+                                             Margin="0,6,0,14" />
+
+                                    <Button Content="+ Добавить аудиторию"
+                                            Command="{Binding CreateClassroomCommand}"
+                                            Style="{StaticResource PrimaryButton}" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Classrooms}"
+                                          SelectedItem="{Binding SelectedClassroom, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Номер" Binding="{Binding RoomNumber}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Вместимость" Binding="{Binding Capacity}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Этаж" Binding="{Binding Floor}" Width="80" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Занятий в неделю" Binding="{Binding LessonsCount}" Width="1*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Grid.Row="1"
+                                        Content="Удалить выбранную аудиторию"
+                                        Command="{Binding DeleteClassroomCommand}"
+                                        Style="{StaticResource DangerButton}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,14,0,0" />
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 07. Расписание -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="290" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="НОВОЕ ЗАНЯТИЕ" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="Группа" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <ComboBox ItemsSource="{Binding Groups}"
+                                              SelectedItem="{Binding SelectedGroupForSchedule, Mode=TwoWay}"
+                                              DisplayMemberPath="GroupName"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Преподаватель" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox ItemsSource="{Binding Teachers}"
+                                              SelectedItem="{Binding SelectedTeacherForSchedule, Mode=TwoWay}"
+                                              DisplayMemberPath="FullName"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Аудитория" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox ItemsSource="{Binding Classrooms}"
+                                              SelectedItem="{Binding SelectedClassroomForSchedule, Mode=TwoWay}"
+                                              DisplayMemberPath="RoomLabel"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <TextBlock Text="День недели" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox ItemsSource="{Binding WeekdayOptions}"
+                                              SelectedItem="{Binding SelectedWeekday, Mode=TwoWay}"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Начало" Style="{StaticResource FieldLabel}" />
+                                            <ComboBox ItemsSource="{Binding TimeSlots}"
+                                                      SelectedItem="{Binding SelectedStartTime, Mode=TwoWay}"
+                                                      Style="{StaticResource InputCombo}"
+                                                      Margin="0,6,0,12" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Конец" Style="{StaticResource FieldLabel}" />
+                                            <ComboBox ItemsSource="{Binding TimeSlots}"
+                                                      SelectedItem="{Binding SelectedEndTime, Mode=TwoWay}"
+                                                      Style="{StaticResource InputCombo}"
+                                                      Margin="0,6,0,12" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Button Content="+ Добавить занятие"
+                                            Command="{Binding AddScheduleCommand}"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Margin="0,4,0,0" />
+
+                                    <TextBlock Text="Проверяются пересечения по группе, преподавателю и аудитории, а также вместимость аудитории."
+                                               Style="{StaticResource MutedText}"
+                                               FontSize="11"
+                                               Margin="0,14,0,0" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Schedule}"
+                                          SelectedItem="{Binding SelectedSchedule, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="День" Binding="{Binding DayOfWeek}" Width="50" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Время" Binding="{Binding TimeDisplay}" Width="95" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Группа" Binding="{Binding GroupName}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Курс" Binding="{Binding CourseName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Преподаватель" Binding="{Binding TeacherName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Аудитория" Binding="{Binding RoomDisplay}" Width="1*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Grid.Row="1"
+                                        Content="Удалить выбранное занятие"
+                                        Command="{Binding DeleteScheduleCommand}"
+                                        Style="{StaticResource DangerButton}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,14,0,0" />
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 08. Сертификаты -->
+                    <TabItem>
+                        <Grid Margin="24,22,24,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="290" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,0,22,0">
+                                <StackPanel>
+                                    <TextBlock Text="ВЫДАЧА СЕРТИФИКАТА" Style="{StaticResource KickerText}" />
+                                    <TextBlock Text="Студент" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                                    <ComboBox ItemsSource="{Binding Students}"
+                                              SelectedItem="{Binding SelectedStudentForCertificate, Mode=TwoWay}"
+                                              DisplayMemberPath="FullName"
+                                              Style="{StaticResource InputCombo}"
+                                              Margin="0,6,0,12" />
+
+                                    <TextBlock Text="Курс определяется по группе студента. Номер сертификата присваивается автоматически."
+                                               Style="{StaticResource MutedText}"
+                                               FontSize="12"
+                                               Margin="0,0,0,14" />
+
+                                    <Button Content="+ Выдать сертификат"
+                                            Command="{Binding IssueCertificateCommand}"
+                                            Style="{StaticResource PrimaryButton}" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding Certificates}"
+                                          SelectedItem="{Binding SelectedCertificate, Mode=TwoWay}"
+                                          Style="{StaticResource PlainDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Номер" Binding="{Binding CertificateNumber}" Width="1*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Студент" Binding="{Binding StudentName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Курс" Binding="{Binding CourseName}" Width="2*" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Выдан" Binding="{Binding IssueDateDisplay}" Width="90" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Статус" Binding="{Binding Status}" Width="90" />
+                                        <DataGridTextColumn ElementStyle="{StaticResource DataGridCellText}" Header="Кто выдал" Binding="{Binding IssuedBy}" Width="1*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Grid.Row="1"
+                                        Content="Отозвать / восстановить сертификат"
+                                        Command="{Binding ToggleCertificateStatusCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,14,0,0" />
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Border>
+
+            <TextBlock Grid.Row="2"
+                       Text="{Binding StatusMessage}"
+                       Style="{StaticResource StatusTextStyle}"
+                       Margin="4,12,4,0"
+                       Visibility="{Binding StatusMessage, Converter={StaticResource NotEmptyToVisibility}}" />
+        </Grid>
+    </Grid>
+</UserControl>
+

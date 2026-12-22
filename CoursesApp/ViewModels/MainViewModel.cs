@@ -1,30 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using CoursesApp.Helpers;
 
-namespace CoursesApp.ViewModels
+namespace CoursesApp.ViewModels;
+
+public sealed class MainViewModel : BaseViewModel
 {
-    public class MainViewModel : INotifyPropertyChanged
+    private BaseViewModel? _currentViewModel;
+
+    public BaseViewModel? CurrentViewModel
     {
-        private object? _currentPage;
-
-        public object? CurrentPage
-        {
-            get => _currentPage;
-            set
-            {
-                _currentPage = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        get => _currentViewModel;
+        set => SetProperty(ref _currentViewModel, value);
     }
 }

@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+namespace CoursesApp.Models;
 
-namespace CoursesApp.Models
+public sealed class Course
 {
-    public class Course
-    {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string TeacherName { get; set; }
-    }
+    public int CourseId { get; set; }
+    public string CourseName { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int DurationHours { get; set; }
+
+    public ICollection<Group> Groups { get; set; } = new List<Group>();
+    public ICollection<TeacherCourse> TeacherCourses { get; set; } = new List<TeacherCourse>();
+    public ICollection<Certificate> Certificates { get; set; } = new List<Certificate>();
 }
