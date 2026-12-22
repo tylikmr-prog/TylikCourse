@@ -87,7 +87,7 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" HorizontalAlignment="Right">
-                    <TextBlock Text="TILIK"
+                    <TextBlock Text="TM.Prog"
                                FontFamily="{StaticResource DisplayFont}"
                                FontSize="58"
                                FontWeight="Bold"

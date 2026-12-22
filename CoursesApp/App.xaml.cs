@@ -22,7 +22,7 @@ public partial class App : Application
                 "Не удалось подготовить базу данных SQL Server.\n\n" +
                 "Проверьте, что служба MSSQLSERVER запущена, а база TilikCourse доступна.\n\n" +
                 ex.GetBaseException().Message,
-                "TILIK — ошибка запуска",
+                "TM.Prog — ошибка запуска",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown(1);

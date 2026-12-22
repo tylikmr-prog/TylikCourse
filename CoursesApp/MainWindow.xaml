@@ -1,7 +1,7 @@
 <Window x:Class="CoursesApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="TILIK — электронная система курсов"
+        Title="TM.Prog — электронная система курсов"
         Height="820"
         Width="1280"
         MinHeight="700"
