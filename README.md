@@ -6,6 +6,13 @@ WPF-приложение на **.NET 10** для управления элект
 
 ![Build](https://github.com/tylikmr-prog/TylikCourse/actions/workflows/build.yml/badge.svg)
 
+## Документация
+
+- [Пояснительная записка (DOCX)](docs/Пояснительная_записка_TILIK.docx) — полное описание проекта, базы данных, реализации и вопросов для защиты;
+- [Пояснительная записка (PDF)](docs/Пояснительная_записка_TILIK.pdf);
+- [ER-диаграмма](docs/diagrams/erd.png);
+- [Схема слоёв приложения](docs/diagrams/architecture.png).
+
 ## Скриншоты
 
 <p align="center">
