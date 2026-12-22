@@ -78,6 +78,48 @@ public static class DbInitializer
             DurationHours = 48
         };
 
+        var pythonCourse = new Course
+        {
+            CourseName = "Python: от основ к практике",
+            Description = "Синтаксис Python, коллекции, функции, ООП, работа с файлами и популярными библиотеками.",
+            DurationHours = 64
+        };
+
+        var javaCourse = new Course
+        {
+            CourseName = "Java-разработка",
+            Description = "ООП, коллекции, многопоточность, работа с базами данных и основы backend-разработки.",
+            DurationHours = 72
+        };
+
+        var webCourse = new Course
+        {
+            CourseName = "Веб-разработка: HTML, CSS, JavaScript",
+            Description = "Вёрстка страниц, адаптивный дизайн, DOM, события и интерактивность на JavaScript.",
+            DurationHours = 60
+        };
+
+        var algorithmsCourse = new Course
+        {
+            CourseName = "Алгоритмы и структуры данных",
+            Description = "Сложность алгоритмов, списки, деревья, графы, сортировки и поиск.",
+            DurationHours = 54
+        };
+
+        var securityCourse = new Course
+        {
+            CourseName = "Кибербезопасность",
+            Description = "Основы информационной безопасности, безопасность веб-приложений, OWASP и шифрование.",
+            DurationHours = 40
+        };
+
+        var devOpsCourse = new Course
+        {
+            CourseName = "DevOps: Git, Docker и CI/CD",
+            Description = "Git, контейнеризация, Docker Compose, основы CI/CD и автоматизации сборки.",
+            DurationHours = 48
+        };
+
         var room101 = new Classroom { RoomNumber = "101", Capacity = 24, Floor = 1 };
         var room203 = new Classroom { RoomNumber = "203", Capacity = 16, Floor = 2 };
         var room305 = new Classroom { RoomNumber = "305", Capacity = 12, Floor = 3 };
@@ -169,7 +211,16 @@ public static class DbInitializer
         };
 
         context.Teachers.AddRange(petrov, sidorova);
-        context.Courses.AddRange(csharpCourse, wpfCourse, sqlCourse);
+        context.Courses.AddRange(
+            csharpCourse,
+            wpfCourse,
+            sqlCourse,
+            pythonCourse,
+            javaCourse,
+            webCourse,
+            algorithmsCourse,
+            securityCourse,
+            devOpsCourse);
         context.Classrooms.AddRange(room101, room203, room305);
         context.Groups.AddRange(groupCsharp, groupWpf, groupSql, oldGroupCsharp);
         context.Students.AddRange(ivanov, smirnova, kuznetsov, sokolova, orlov);
