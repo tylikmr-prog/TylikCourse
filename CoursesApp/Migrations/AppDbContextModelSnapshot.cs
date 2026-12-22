@@ -43,11 +43,11 @@ namespace CoursesApp.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("login");
 
-                    b.Property<string>("PasswordHash")
+                    b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)")
-                        .HasColumnName("password_hash");
+                        .HasColumnName("password");
 
                     b.Property<string>("Role")
                         .IsRequired()
@@ -330,11 +330,11 @@ namespace CoursesApp.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("login");
 
-                    b.Property<string>("PasswordHash")
+                    b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)")
-                        .HasColumnName("password_hash");
+                        .HasColumnName("password");
 
                     b.HasKey("StudentId");
 
@@ -370,11 +370,11 @@ namespace CoursesApp.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("login");
 
-                    b.Property<string>("PasswordHash")
+                    b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)")
-                        .HasColumnName("password_hash");
+                        .HasColumnName("password");
 
                     b.HasKey("TeacherId");
 

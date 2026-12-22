@@ -209,7 +209,7 @@ public sealed partial class AdminViewModel
                 BirthYear = int.Parse(NewStudentBirthYear),
                 EnrollmentDate = NewStudentEnrollmentDate!.Value.Date,
                 Login = login,
-                PasswordHash = PasswordHasher.Hash(NewStudentPassword)
+                Password = NewStudentPassword
             };
 
             context.Students.Add(student);

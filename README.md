@@ -35,7 +35,7 @@ WPF-приложение на **.NET 10** для управления элект
 - **RelayCommand : ICommand** — все действия кнопок;
 - **Entity Framework Core 10.0.16** + **SQL Server**;
 - **Миграции EF Core** и автоматическое применение миграций при старте;
-- **PBKDF2-SHA256** для паролей (в БД хранится только хэш);
+- **Пароли** хранятся в открытом виде — хэширование убрано;
 - GitHub Actions CI.
 
 ## Быстрый запуск
@@ -138,7 +138,7 @@ CoursesApp/
 ├─ Helpers/          BaseViewModel, RelayCommand, конвертеры
 ├─ Migrations/       миграции EF Core
 ├─ Models/           сущности предметной области
-├─ Services/         навигация, фабрика ViewModel, хеширование паролей
+├─ Services/         навигация и фабрика ViewModel
 ├─ ViewModels/       ViewModel экранов и проекции строк таблиц
 ├─ Views/            UserControl-экраны
 ├─ Themes/Theme.xaml общая тема и стили
@@ -210,9 +210,9 @@ erDiagram
 
 | Таблица | Ключевые поля | Связи и ограничения |
 |---|---|---|
-| `admins` | `admin_id`, `full_name`, `login`, `password_hash`, `role` | `login` UNIQUE; `role IN ('admin','superadmin')` |
-| `students` | `student_id`, `full_name`, `birth_year`, `enrollment_date`, `completion_date`, `group_id`, `login`, `password_hash` | `group_id → groups` (SET NULL при удалении группы); `login` UNIQUE; `birth_year` CHECK |
-| `teachers` | `teacher_id`, `full_name`, `login`, `password_hash` | `login` UNIQUE |
+| `admins` | `admin_id`, `full_name`, `login`, `password`, `role` | `login` UNIQUE; `role IN ('admin','superadmin')` |
+| `students` | `student_id`, `full_name`, `birth_year`, `enrollment_date`, `completion_date`, `group_id`, `login`, `password` | `group_id → groups` (SET NULL при удалении группы); `login` UNIQUE; `birth_year` CHECK |
+| `teachers` | `teacher_id`, `full_name`, `login`, `password` | `login` UNIQUE |
 | `courses` | `course_id`, `course_name`, `description`, `duration_hours` | `course_name` UNIQUE; `duration_hours > 0` |
 | `classrooms` | `classroom_id`, `room_number`, `capacity`, `floor` | UNIQUE (`room_number`, `floor`); `capacity > 0` |
 | `groups` | `group_id`, `group_name`, `course_id`, `teacher_id`, `start_date`, `end_date` | `course_id → courses`; `teacher_id → teachers`; `group_name` UNIQUE; `end_date >= start_date` |
@@ -226,7 +226,7 @@ erDiagram
 
 1. Убраны `students.course_id` и `schedule.course_id`: курс определяется через `group_id → groups.course_id`, поэтому хранение его ещё и в студенте/занятии создавало транзитивную зависимость.
 2. Убраны `courses.teacher_id` и `teachers.course_id`: вместо двух встречных ссылок «курс — один преподаватель» добавлена таблица `teacher_courses` для связи M:N.
-3. В `students` и `teachers` добавлены `login` и `password_hash`: без них студент и преподаватель не могли бы войти в свои кабинеты. Это атрибуты учётной записи, а не дублирование данных групп/курсов.
+3. В `students` и `teachers` добавлены `login` и `password`: без них студент и преподаватель не могли бы войти в свои кабинеты. Это атрибуты учётной записи, а не дублирование данных групп/курсов.
 4. В `certificates` оставлен `course_id`: сертификат — исторический документ, и после перевода студента в другую группу курс в уже выданном сертификате меняться не должен.
 5. В SQL Server нет типа `ENUM`, поэтому `role`, `status` и `day_of_week` реализованы строками с `CHECK`-ограничениями.
 6. Уникальные индексы и внешние ключи описаны через Fluent API в `OnModelCreating`.

@@ -72,7 +72,7 @@ public sealed class LoginViewModel : BaseViewModel
                 .AsNoTracking()
                 .FirstOrDefault(a => a.Login == login);
 
-            if (admin is not null && PasswordHasher.Verify(Password, admin.PasswordHash))
+            if (admin is not null && admin.Password == Password)
             {
                 _navigation.NavigateToAdmin(
                     new UserSession(admin.AdminId, admin.Login, admin.FullName, UserRole.Admin));
@@ -83,7 +83,7 @@ public sealed class LoginViewModel : BaseViewModel
                 .AsNoTracking()
                 .FirstOrDefault(s => s.Login == login);
 
-            if (student is not null && PasswordHasher.Verify(Password, student.PasswordHash))
+            if (student is not null && student.Password == Password)
             {
                 _navigation.NavigateToStudent(
                     new UserSession(student.StudentId, student.Login, student.FullName, UserRole.Student));
@@ -94,7 +94,7 @@ public sealed class LoginViewModel : BaseViewModel
                 .AsNoTracking()
                 .FirstOrDefault(t => t.Login == login);
 
-            if (teacher is not null && PasswordHasher.Verify(Password, teacher.PasswordHash))
+            if (teacher is not null && teacher.Password == Password)
             {
                 _navigation.NavigateToTeacher(
                     new UserSession(teacher.TeacherId, teacher.Login, teacher.FullName, UserRole.Teacher));

@@ -1,5 +1,4 @@
 using CoursesApp.Models;
-using CoursesApp.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoursesApp.Data;
@@ -20,7 +19,7 @@ public static class DbInitializer
             {
                 FullName = "Администратор",
                 Login = "admin",
-                PasswordHash = PasswordHasher.Hash("123"),
+                Password = "123",
                 Role = AdminRoles.SuperAdmin
             });
             context.SaveChanges();
@@ -47,14 +46,14 @@ public static class DbInitializer
         {
             FullName = "Петров Пётр Петрович",
             Login = "teacher",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         var sidorova = new Teacher
         {
             FullName = "Сидорова Анна Сергеевна",
             Login = "teacher2",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         var csharpCourse = new Course
@@ -167,7 +166,7 @@ public static class DbInitializer
             EnrollmentDate = new DateTime(2026, 9, 1),
             Group = groupCsharp,
             Login = "student",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         var smirnova = new Student
@@ -177,7 +176,7 @@ public static class DbInitializer
             EnrollmentDate = new DateTime(2026, 9, 15),
             Group = groupWpf,
             Login = "student2",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         var kuznetsov = new Student
@@ -186,7 +185,7 @@ public static class DbInitializer
             BirthYear = 2006,
             EnrollmentDate = new DateTime(2026, 12, 1),
             Login = "student3",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         var sokolova = new Student
@@ -196,7 +195,7 @@ public static class DbInitializer
             EnrollmentDate = new DateTime(2026, 10, 1),
             Group = groupSql,
             Login = "student4",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         var orlov = new Student
@@ -207,7 +206,7 @@ public static class DbInitializer
             CompletionDate = new DateTime(2026, 6, 30),
             Group = oldGroupCsharp,
             Login = "student5",
-            PasswordHash = PasswordHasher.Hash("123")
+            Password = "123"
         };
 
         context.Teachers.AddRange(petrov, sidorova);

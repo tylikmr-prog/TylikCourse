@@ -71,7 +71,7 @@ public sealed class AppDbContext : DbContext
             entity.Property(e => e.AdminId).HasColumnName("admin_id");
             entity.Property(e => e.FullName).HasColumnName("full_name").HasMaxLength(150).IsRequired();
             entity.Property(e => e.Login).HasColumnName("login").HasMaxLength(50).IsRequired();
-            entity.Property(e => e.PasswordHash).HasColumnName("password_hash").HasMaxLength(255).IsRequired();
+            entity.Property(e => e.Password).HasColumnName("password").HasMaxLength(255).IsRequired();
             entity.Property(e => e.Role).HasColumnName("role").HasMaxLength(20).IsRequired();
 
             entity.HasIndex(e => e.Login).IsUnique();
@@ -95,7 +95,7 @@ public sealed class AppDbContext : DbContext
             entity.Property(e => e.CompletionDate).HasColumnName("completion_date").HasColumnType("date");
             entity.Property(e => e.GroupId).HasColumnName("group_id");
             entity.Property(e => e.Login).HasColumnName("login").HasMaxLength(50).IsRequired();
-            entity.Property(e => e.PasswordHash).HasColumnName("password_hash").HasMaxLength(255).IsRequired();
+            entity.Property(e => e.Password).HasColumnName("password").HasMaxLength(255).IsRequired();
 
             entity.HasIndex(e => e.Login).IsUnique();
 
@@ -117,7 +117,7 @@ public sealed class AppDbContext : DbContext
             entity.Property(e => e.TeacherId).HasColumnName("teacher_id");
             entity.Property(e => e.FullName).HasColumnName("full_name").HasMaxLength(150).IsRequired();
             entity.Property(e => e.Login).HasColumnName("login").HasMaxLength(50).IsRequired();
-            entity.Property(e => e.PasswordHash).HasColumnName("password_hash").HasMaxLength(255).IsRequired();
+            entity.Property(e => e.Password).HasColumnName("password").HasMaxLength(255).IsRequired();
 
             entity.HasIndex(e => e.Login).IsUnique();
         });

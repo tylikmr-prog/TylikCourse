@@ -139,12 +139,6 @@
                     </StackPanel>
                 </Grid>
 
-                <Grid Grid.Row="2">
-                    <TextBlock Text="РЕГИСТРАЦИЯ 02" Style="{StaticResource OnDarkKicker}" />
-                    <TextBlock Text="2026 / учебный контур"
-                               Style="{StaticResource OnDarkMuted}"
-                               HorizontalAlignment="Right" />
-                </Grid>
             </Grid>
         </Border>
     </Grid>

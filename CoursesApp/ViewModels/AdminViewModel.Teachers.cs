@@ -230,7 +230,7 @@ public sealed partial class AdminViewModel
             {
                 FullName = NewTeacherFullName.Trim(),
                 Login = login,
-                PasswordHash = PasswordHasher.Hash(NewTeacherPassword)
+                Password = NewTeacherPassword
             };
 
             context.Teachers.Add(teacher);

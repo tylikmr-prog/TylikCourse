@@ -12,7 +12,7 @@ public sealed class Student
     public Group? Group { get; set; }
 
     public string Login { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
 
     public ICollection<Certificate> Certificates { get; set; } = new List<Certificate>();
 }

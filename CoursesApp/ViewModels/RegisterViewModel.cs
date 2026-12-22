@@ -139,7 +139,7 @@ public sealed class RegisterViewModel : BaseViewModel
                     BirthYear = year,
                     EnrollmentDate = DateTime.Today,
                     Login = login,
-                    PasswordHash = PasswordHasher.Hash(Password)
+                    Password = this.Password
                 };
 
                 context.Students.Add(student);
@@ -154,7 +154,7 @@ public sealed class RegisterViewModel : BaseViewModel
                 {
                     FullName = fullName,
                     Login = login,
-                    PasswordHash = PasswordHasher.Hash(Password)
+                    Password = this.Password
                 };
 
                 context.Teachers.Add(teacher);
