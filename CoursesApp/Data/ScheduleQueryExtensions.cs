@@ -4,10 +4,7 @@ namespace CoursesApp.Data;
 
 public static class ScheduleQueryExtensions
 {
-    /// <summary>
-    /// Сортировка по порядку дней недели (Пн → Сб), а внутри дня — по времени начала.
-    /// Условие транслируется EF Core в CASE в SQL-запросе.
-    /// </summary>
+
     public static IOrderedQueryable<Schedule> OrderForWeek(this IQueryable<Schedule> query) =>
         query
             .OrderBy(s =>

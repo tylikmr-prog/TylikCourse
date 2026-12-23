@@ -3,18 +3,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CoursesApp.Data;
 
-/// <summary>
-/// Контекст данных приложения. Один экземпляр создаётся на одну операцию
-/// (короткоживущий using-контекст), поэтому DbChangeTracker не растёт.
-/// </summary>
+
 public sealed class AppDbContext : DbContext
 {
-    /// <summary>
-    /// Строка подключения по умолчанию. Имя базы — TilikCourse.
-    /// Для локального SQL Server с самоподписанным сертификатом включён TrustServerCertificate.
-    /// </summary>
+
     public const string DefaultConnectionString =
-        "Server=localhost;Database=TilikCourse;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;";
+        @"Server=DBSRV\ZH2026;Database=tylik2407e2;Trusted_Connection=True;TrustServerCertificate=True;";
 
     public static string ConnectionString =>
         Environment.GetEnvironmentVariable("COURSESAPP_CONNECTION") is { Length: > 0 } custom

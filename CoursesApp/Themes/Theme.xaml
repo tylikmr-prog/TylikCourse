@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:helpers="clr-namespace:CoursesApp.Helpers">
 
-    <!-- Палитра: тёплая бумага, графитовый текст и кислотный лаймовый акцент -->
+    
     <SolidColorBrush x:Key="PaperBrush" Color="#F4F1EA" />
     <SolidColorBrush x:Key="InkBrush" Color="#15181D" />
     <SolidColorBrush x:Key="InkSoftBrush" Color="#252B34" />
@@ -23,7 +23,7 @@
     <helpers:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
     <helpers:NotEmptyToVisibilityConverter x:Key="NotEmptyToVisibility" />
 
-    <!-- Типографика -->
+    
     <Style x:Key="KickerText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
         <Setter Property="FontSize" Value="11" />
@@ -89,7 +89,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Карточки -->
+    
     <Style x:Key="SectionCard" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource CardBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
@@ -109,7 +109,7 @@
         <Setter Property="MinWidth" Value="165" />
     </Style>
 
-    <!-- Поля ввода -->
+    
     <Style x:Key="InputBox" TargetType="TextBox">
         <Setter Property="Background" Value="{StaticResource CardBrush}" />
         <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
@@ -208,7 +208,7 @@
         <Setter Property="FontSize" Value="14" />
     </Style>
 
-    <!-- Кнопки -->
+    
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource LimeBrush}" />
         <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
@@ -384,7 +384,7 @@
         </Setter>
     </Style>
 
-    <!-- Навигационная колонка администратора -->
+    
     <Style x:Key="RailListBox" TargetType="ListBox">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
@@ -428,7 +428,7 @@
         </Setter>
     </Style>
 
-    <!-- Таблицы -->
+    
     <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
         <Setter Property="FontSize" Value="11" />
@@ -509,7 +509,7 @@
         <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}" />
     </Style>
 
-    <!-- Вкладки с собственной навигацией: заголовки не рисуются -->
+    
     <Style x:Key="HeadlessTabControl" TargetType="TabControl">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
